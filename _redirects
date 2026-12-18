@@ -1,0 +1,6 @@
+# Rewrites (200) keep the URL, so wallets always read the canonical path.
+/.well-known/stellar.toml   /stellar.toml   200
+/home                       /              200
+/index                      /              200
+/trade                      /#trade        302
+/buy                        /#trade        302

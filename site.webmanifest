@@ -1,0 +1,16 @@
+{
+  "name": "XIAXLM — Stellar Network Token",
+  "short_name": "XIAXLM",
+  "description": "Fixed-supply token issued on the Stellar public network.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#04070f",
+  "theme_color": "#04070f",
+  "lang": "en",
+  "icons": [
+    { "src": "/assets/logo.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/favicon.ico", "sizes": "16x16 32x32 48x48 64x64", "type": "image/x-icon" }
+  ]
+}

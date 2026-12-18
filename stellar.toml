@@ -1,0 +1,85 @@
+# =============================================================================
+#  XIAXLM — Stellar asset manifest ("ID card")
+#  Canonical location:  https://xiaxlm.pages.dev/.well-known/stellar.toml
+#  Spec: SEP-0001 (Stellar Info File)
+#  Edit only the values you control; keep the file at the same URL forever,
+#  otherwise wallets and anchors will stop resolving the asset metadata.
+# =============================================================================
+
+VERSION = "2.0.0"
+
+# Mainnet. Keep exactly as written — it is the passphrase wallets compare against.
+NETWORK_PASSPHRASE = "Public Global Stellar Network ; September 2015"
+
+# Public keys of the accounts that sign on behalf of this asset (the issuer).
+ACCOUNTS = [
+  "GAVDGVXHQSIALY6G4KVTR6NREUXWF5NDNHGXWACEBAKI2VMHEVNRLXIA"
+]
+
+# Not an anchor: no SEP-24 / SEP-6 transfer server is operated for this asset,
+# so TRANSFER_SERVER and TRANSFER_SERVER_SEP0024 are intentionally omitted.
+
+# -----------------------------------------------------------------------------
+#  ORGANISATION / DOCUMENTATION
+# -----------------------------------------------------------------------------
+[DOCUMENTATION]
+ORG_NAME              = "XIAXLM"
+ORG_DBA               = "XIAXLM"
+ORG_URL               = "https://xiaxlm.pages.dev/"
+ORG_LOGO              = "https://xiaxlm.pages.dev/assets/logo.png"
+ORG_DESCRIPTION       = "XIAXLM is a fixed-supply digital asset issued on the Stellar public network and traded on the built-in Stellar decentralised exchange."
+ORG_PHYSICAL_ADDRESS  = "Amsterdam, Netherlands"
+ORG_OFFICIAL_EMAIL    = "hello@xiaxlm.pages.dev"
+ORG_SUPPORT_EMAIL     = "support@xiaxlm.pages.dev"
+ORG_SUPPORT_URL       = "https://xiaxlm.pages.dev/#faq"
+ORG_LICENSE           = "https://xiaxlm.pages.dev/#ownership"
+ORG_LICENSING_AUTHORITY = "Self-issued community asset"
+
+# -----------------------------------------------------------------------------
+#  PRINCIPALS — who is behind the project
+# -----------------------------------------------------------------------------
+[[PRINCIPALS]]
+name    = "XIAXLM"
+email   = "hello@xiaxlm.pages.dev"
+role    = "Issuer / maintainer"
+
+# -----------------------------------------------------------------------------
+#  THE CURRENCY ITSELF
+# -----------------------------------------------------------------------------
+[[CURRENCIES]]
+code              = "XIAXLM"
+issuer            = "GAVDGVXHQSIALY6G4KVTR6NREUXWF5NDNHGXWACEBAKI2VMHEVNRLXIA"
+display_decimals  = 7
+name              = "XIAXLM"
+desc              = "Fixed-supply token issued on the Stellar public network. Near-instant, low-cost settlement on the Stellar decentralised exchange, with full self-custody for holders."
+
+# Logo shown by wallets / explorers / StellarTerm (256x256 PNG, circular, ~60 KB).
+image             = "https://xiaxlm.pages.dev/assets/logo.png"
+
+# Supply policy: issued once, never inflated, no minting function.
+is_unlimited      = false
+fixed_number      = 1000000000
+anchor_asset_type = "crypto"
+is_asset_anchored = false
+
+# Lifecycle state of the asset.
+status            = "live"
+
+# Conditions and redemption terms.
+conditions        = "Fixed supply of 1,000,000,000 XIAXLM. No inflation, no rebasing, no minting, no lock-ups applied by the issuer. Tokens held by a third party are the property of that holder; the issuer holds no clawback or freeze capability over them."
+redemption_instructions = "XIAXLM is a transferable on-chain asset, not a claim on the issuer for fiat redemption. It can be sold on the Stellar decentralised exchange at any time against XLM or other Stellar assets."
+
+# How to obtain / trade it.
+instructions = "Add a trustline for asset code XIAXLM with issuer GAVDGVXHQSIALY6G4KVTR6NREUXWF5NDNHGXWACEBAKI2VMHEVNRLXIA, then trade the XIAXLM/XLM market on StellarTerm: https://stellarterm.com/account/ . Any Stellar-compatible wallet that can sign DEX offers works equally well."
+
+# Where the market is (informational).
+market_pair   = "XIAXLM/XLM"
+exchange_url  = "https://stellarterm.com/account/"
+
+# -----------------------------------------------------------------------------
+#  NOTES
+#  · Keep this file at /.well-known/stellar.toml with CORS open (see _headers).
+#  · The logo lives at /assets/logo.png and is additionally reachable as
+#    https://xiaxlm.pages.dev/assets/logo.png — same image wallets will cache.
+#  · After any edit, re-validate: https://stellar.expert/explorer/public/asset/XIAXLM-GAVDGVXHQSIALY6G4KVTR6NREUXWF5NDNHGXWACEBAKI2VMHEVNRLXIA
+# -----------------------------------------------------------------------------
